@@ -1,0 +1,270 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Trang Địa Chỉ Giao Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #ffffff;
+        }
+
+        header {
+            background: #0094ff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            header h2 {
+                margin: 0;
+            }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+        }
+
+        .left {
+            width: 65%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .right {
+            width: 30%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .address {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+            .address button {
+                background: none;
+                border: none;
+                color: #0073bb;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+        .address-input {
+            display: none;
+            margin-top: 10px;
+        }
+
+            .address-input input {
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 8px;
+            }
+
+        .product {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+            .product img {
+                width: 80px;
+                margin-right: 20px;
+            }
+
+        .gift {
+            margin-top: 10px;
+        }
+
+            .gift textarea {
+                width: 100%;
+                height: 60px;
+                resize: none;
+                margin-top: 5px;
+            }
+
+        .addons {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+            .addons input {
+                margin-right: 5px;
+            }
+
+        .save-btn {
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .order-summary {
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        footer {
+            background-color: #232f3e;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        .checkout-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .checkout-btn {
+            background-color: #ffa41c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header style="background-color: #ff5722;">
+        <h2>
+            <img src="https://in.pinterest.com/pin/6473993210270793/"
+                 alt="Shopee"
+                 style="height: 40px; vertical-align: middle; margin-right: 10px;">
+            Thanh Toán An Toàn
+        </h2>
+        <div><i class="fas fa-shopping-cart"></i> Giỏ hàng</div>
+    </header>
+
+    <div class="container">
+        <!-- Left side -->
+        <div class="left">
+            <div class="address">
+                <strong>Giao Hàng Đến NGUYEN VAN A</strong><br>
+                198 S Van Horn st, HCM City, 700000, Vietnam
+                <button id="changeBtn">Change</button>
+                <div class="address-input" id="addressForm">
+                    <input type="text" id="name" placeholder="Họ tên">
+                    <input type="text" id="street" placeholder="Địa chỉ">
+                    <input type="text" id="city" placeholder="Thành phố">
+                    <input type="text" id="zip" placeholder="Mã bưu điện">
+                    <button class="save-btn" id="saveAddress">Lưu địa chỉ</button>
+                </div>
+            </div>
+
+            <h3>Chọn tùy chọn quà tặng</h3>
+
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/61J4I+RtwVL._AC_SY741_.jpg" alt="">
+                <div>
+                    <b>Áo Phông</b><br>
+                    Size: XL - Màu: Xanh
+                    <div class="gift">
+                        <label>Tin Nhắn Tặng Quà</label><br>
+                        <textarea>Enjoy your gift!</textarea>
+                        <div class="addons">
+                            <input type="checkbox" id="gift1"> Gói trong túi quà tặng (+280.000đ)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/71P2j5DlKOL._AC_SY741_.jpg" alt="">
+                <div>
+                    <b>Túi Phong Thủy</b><br>
+                    Màu: Nâu
+                    <div class="gift">
+                        <label>Tin Nhắn Tặng Quà</label><br>
+                        <textarea>Happy birthday!</textarea>
+                        <div class="addons">
+                            <input type="checkbox" id="gift2"> Gói trong túi quà tặng (+$70.000đ)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-btn">Lưu Các Tùy Chọn Quà Tặng</button>
+        </div>
+
+        <!-- Right side -->
+        <div class="right">
+            <h3>Tóm Tắt Đơn Hàng</h3>
+            <div class="tóm tắt đơn hàng">
+                <p>Mặt Hàng: <strong>350.000đ</strong></p>
+                <p>Vận Chuyển & Xử Lý : <strong>30.000đ</strong></p>
+                <hr>
+                <p><b>Tổng Đơn Hàng: 380.000đ</b></p>
+            </div>
+
+            <div class="thanhtoan-section">
+                <button class="thanhtoan-btn" id="thanhtoanBtn">Thanh Toán</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 VoNgocNguyen_KtraFE
+    </footer>
+
+    <script>
+        // Hiển thị form nhập địa chỉ khi nhấn Change
+        document.getElementById('changeBtn').addEventListener('click', function () {
+            const form = document.getElementById('addressForm');
+            form.style.display = form.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Lưu địa chỉ mới
+        document.getElementById('saveAddress').addEventListener('click', function () {
+            const name = document.getElementById('name').value;
+            const street = document.getElementById('street').value;
+            const city = document.getElementById('city').value;
+            const zip = document.getElementById('zip').value;
+
+            if (!name || !street || !city || !zip) {
+                alert('Vui lòng nhập đầy đủ thông tin!');
+                return;
+            }
+
+            alert('Đã lưu địa chỉ mới cho: ' + name);
+            document.getElementById('addressForm').style.display = 'none';
+        });
+        // Kiểm tra khi checkout
+        document.getElementById('checkoutBtn').addEventListener('click', function () {
+            const gift1 = document.getElementById('gift1').checked;
+            const gift2 = document.getElementById('gift2').checked; +
+
+                            if (gift1 || gift2) {
+                alert('Cảm ơn bạn! Đơn hàng có kèm gói quà.');
+            } else {
+                alert('Bạn chưa chọn gói quà. Tiếp tục thanh toán?');
+            }
+        });
+    </script>
+</body>
+</html>
+
